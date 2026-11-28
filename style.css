@@ -12,7 +12,6 @@ body{
   overflow-x: hidden;
 }
 
-
 h1, h2 {
   font-family: 'Lora', serif;
   font-size: 48px;
@@ -82,11 +81,13 @@ h1, h2 {
 
 nav {
   display: inline-flex;
+  position: fixed;
   width: 100%;
   justify-content: space-between;
   box-sizing: border-box;
   padding: 32px;
   background-color: white;
+  z-index: 1;
 }
 
 .navigation {
@@ -126,13 +127,16 @@ nav {
   display: none;
 }
 
+.cart {
+  overflow-x: visible;
+}
 
 .navicon {
   visibility: hidden;
   overflow-x: visible;
 }
 
-.navicon img {
+.navicon img,.cart img {
   width: 32px;
   height: 32px;
 }
@@ -359,6 +363,12 @@ section img {
 }
 
 /* products */
+#shopContent {
+  position: absolute;
+  top: 100px;
+  z-index: -1;
+}
+
 #productsContainer {
   box-sizing: border-box;
   padding: 64px;
@@ -460,6 +470,8 @@ section img {
   border-radius: 8px;
 }
 
+
+
 @media (max-width: 680px) {
   #mainContent section{
     flex-direction: column;
@@ -475,6 +487,9 @@ section img {
     width: 100%;
   }
 
+  nav {
+    position: fixed;
+  }
 
   .mobilenav {
     background-color:red;
@@ -486,7 +501,9 @@ section img {
   }
 
   .mobilenavigation {
+    position: fixed;
     width: 100%;
+    top: 100px;
   }
 
   .mobilenavigation li {
@@ -565,6 +582,10 @@ section img {
 
   .navigation,nav .logo {
     visibility: hidden;
+  }
+
+  nav {
+    z-index: 2;
   }
 
   .navicon {
