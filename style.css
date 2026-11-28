@@ -293,7 +293,7 @@ section img {
   height: auto;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr 2fr;
   background-color: black;
 }
 
@@ -358,7 +358,7 @@ section img {
   font-size:  48px;
   color: white;
   text-align: center;
-  padding: 32px;
+  /* padding: 32px; */
   box-sizing: border-box;
 }
 
@@ -487,6 +487,10 @@ section img {
     width: 100%;
   }
 
+  .logoLink {
+    display: none;
+  }
+
   nav {
     position: fixed;
   }
@@ -494,6 +498,10 @@ section img {
   .mobilenav {
     background-color:red;
     width: 100%;
+  }
+
+  .navicon {
+    cursor: pointer;
   }
 
   .navopen {
@@ -504,6 +512,7 @@ section img {
     position: fixed;
     width: 100%;
     top: 100px;
+    z-index: 2;
   }
 
   .mobilenavigation li {
@@ -611,6 +620,10 @@ section img {
   #productsContainer {
     margin: auto;
     padding: 16px;
+  }
+
+  #logofooter {
+    font-size: 32px;
   }
 
 }
