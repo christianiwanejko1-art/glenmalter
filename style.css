@@ -478,8 +478,8 @@ section img {
 /* view product */
 #viewContent {
   position: relative;
-  top: 80px;
-  overflow-x: visible;
+  top: 144px;
+  padding: 80px;
 }
 
 #viewContent section {
@@ -489,6 +489,41 @@ section img {
 
 #viewContent div {
   width: 100%;
+}
+
+#viewRight {
+  text-align: left;
+  display: grid;
+}
+
+#viewRight > * {
+  padding: 64px;
+}
+
+#viewRightTop > *, #viewRightBottom > * {
+  padding: 16px 0;
+}
+
+
+#viewRight button {
+  margin: 0;
+  background-color: black;
+  border-radius: 8px;
+  border: 2px solid black;
+}
+
+#viewPrice {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+#viewRight ul {
+  list-style-type: disc;
+}
+
+#viewRight ul li {
+  display: inline-flex;
+  font-weight: bold;
 }
 
 @media (max-width: 680px) {

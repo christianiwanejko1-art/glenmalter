@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Template Product</title>
     <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="main.js"></script>
+    <script src="ageVerification.js"></script>
+    <script>
+        checkAgeVerification();
+    </script>
 </head>
 <body>
     <nav>
@@ -31,12 +36,24 @@
             <div>
                 <img src="./assets/bottle2.jpeg">
             </div>
-            <div>
-                <h2>Pleasing whiskeys</h2>
-                <hr>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                <hr>
-                <button>Find it now</button>
+            <div id="viewRight">
+                <div id="viewRightTop">
+                    <h2>Glenmalter Whiskey</h2>
+                    <ul>
+                        <li>Refreshing -</li>
+                        <li>Honey -</li>
+                        <li>Vanilla</li>
+                    </ul>
+                    <p>A smooth and rich single malt with notes of honey and vanilla.</p>
+                </div>
+                <div id="viewRightBottom">
+                    <h3 id="viewPrice">£34.99</h3>
+                    <h3>70cl</h3>
+                    <div>
+                        <button>Add to cart</button>
+                    </div>
+                </div>
+
             </div>
         </section>
     </div>
