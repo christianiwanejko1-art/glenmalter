@@ -8,8 +8,13 @@
   overflow-x: hidden;
 }
 
+a {
+  text-decoration: none;
+  color: black;
+}
+
 body{
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 
 h1, h2 {
@@ -470,7 +475,21 @@ section img {
   border-radius: 8px;
 }
 
+/* view product */
+#viewContent {
+  position: relative;
+  top: 80px;
+  overflow-x: visible;
+}
 
+#viewContent section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#viewContent div {
+  width: 100%;
+}
 
 @media (max-width: 680px) {
   #mainContent section{
