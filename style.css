@@ -491,6 +491,10 @@ section img {
   width: 100%;
 }
 
+#viewContentImg {
+  margin: auto 0;
+}
+
 #viewRight {
   text-align: left;
   display: grid;
@@ -524,6 +528,24 @@ section img {
 #viewRight ul li {
   display: inline-flex;
   font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+    #viewContent section{
+    grid-template-columns: 1fr;
+  }
+
+  #viewContent {
+    padding: 0;
+    margin: 0;
+  
+  }
+
+  #viewRight > * {
+    padding: 16px;
+    text-align: center;
+
+  }
 }
 
 @media (max-width: 680px) {
@@ -678,6 +700,11 @@ section img {
 
   #logofooter {
     font-size: 32px;
+  }
+
+  #viewRight > * {
+    padding: 16px;
+    text-align: left;
   }
 
 }
