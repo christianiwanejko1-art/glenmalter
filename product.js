@@ -35,4 +35,15 @@ window.addEventListener('load', function () {
         const productPrice = document.getElementById('viewPrice');
         productPrice.innerHTML = '£84.99';
     }
+    const btn = document.querySelector('button');
+    btn.addEventListener('click', () => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+        if (cart[product]) {
+            cart[product]++;
+        } else {
+            cart[product] = 1;
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        console.log(cart);
+    })
 })

@@ -18,7 +18,7 @@ body{
 }
 
 h1, h2 {
-  font-family: 'Lora', serif;
+  /* font-family: 'Lora', serif; */
   font-size: 48px;
 }
 
@@ -528,6 +528,92 @@ section img {
 #viewRight ul li {
   display: inline-flex;
   font-weight: bold;
+}
+
+/* checkout/cart page */
+#cart {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  position: relative;
+  top: 120px;
+  /* margin: 32px; */
+}
+
+#cartHeading {
+  position: relative;
+  top: 120px;
+}
+
+#cartLeft {
+  width: 100%;
+  height: 100%;
+}
+
+#cartLeftProducts h1 {
+  text-align: center;
+  font-size: 32px;
+}
+
+#cartLeftProducts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#cartRight {
+  display: grid;
+  grid-template-rows: 3fr 2fr;
+}
+
+#orderSummary {
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 32px;
+  box-sizing: border-box;
+  background-color: rgb(240, 240, 240);
+  border-radius: 16px;
+}
+
+#summaryBtn {
+  margin: 32px;
+}
+
+#orderSummary button {
+  width: 100%;
+  border-radius: 160px;
+}
+#summaryHr {
+  margin: 0 32px;
+}
+
+#orderSummary hr {
+  width: 100%;
+}
+
+#orderSummary h2,#orderSummary h1{
+  padding: 32px;
+}
+
+#summaryEstimate {
+  text-align: center;
+}
+
+#orderSummary h2 {
+  font-size: 24px;
+}
+
+#orderSummary h1 {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.summaryDetails {
+  display: inline-flex;
+  justify-content: space-between;
+  width:100%;
 }
 
 @media (max-width: 1000px) {
