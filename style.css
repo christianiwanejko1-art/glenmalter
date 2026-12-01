@@ -162,6 +162,7 @@ nav {
   margin-bottom: 80px;
 }
 
+
 #homeRight {
   grid-column: 3;
   width: 100%;
@@ -614,6 +615,15 @@ section img {
   justify-content: space-between;
   width:100%;
 }
+
+#viewRightBottom {
+  margin-bottom: 80px;
+}
+
+#cartRight {
+  margin-bottom: 80px;
+}
+
 
 @media (max-width: 1000px) {
     #viewContent section{
