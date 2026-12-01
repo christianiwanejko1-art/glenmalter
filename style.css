@@ -561,6 +561,13 @@ section img {
     height: 100%;
 }
 
+#cartLeftProductsNonempty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 #cartRight {
   display: grid;
   grid-template-rows: 3fr 2fr;
@@ -575,6 +582,7 @@ section img {
   box-sizing: border-box;
   background-color: rgb(240, 240, 240);
   border-radius: 16px;
+  max-height: 600px;
 }
 
 #summaryBtn {

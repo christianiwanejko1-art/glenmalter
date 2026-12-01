@@ -1,0 +1,8 @@
+.env*
+
+shop-backend/
+node_modules/
+.next/
+out/
+routes/
+config/
