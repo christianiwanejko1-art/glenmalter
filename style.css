@@ -536,7 +536,6 @@ section img {
   grid-template-columns: 3fr 2fr;
   position: relative;
   top: 120px;
-  /* margin: 32px; */
 }
 
 #cartHeading {
@@ -630,7 +629,18 @@ section img {
   #viewRight > * {
     padding: 16px;
     text-align: center;
+  }
 
+  #cart {
+    grid-template-columns: 1fr;
+  }
+
+  #cartLeft {
+    min-height: 400px;
+  }
+
+  #cartRight {
+    grid-template-rows: 1fr;
   }
 }
 
