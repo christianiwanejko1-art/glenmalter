@@ -11,39 +11,104 @@ window.addEventListener('load', function () {
             );
 
             whiskey = await response.json();
-            console.log(whiskey);
             glenmalter12 = whiskey.find((product) => product.id === '1');
             glenmalter15 = whiskey.find((product) => product.id === '2');
             glenmalter18 = whiskey.find((product) => product.id === '3');
-            console.log(glenmalter12);
             const cart = JSON.parse(localStorage.getItem('cart'));
     if (cart) {
-        console.log(cart);
+        // console.log(cart);
         const leftProducts = document.getElementById('cartLeftProducts');
         const h1 = leftProducts.querySelector('h1');
         h1.remove();
+
         const cartLeftProductsNonempty = document.getElementById('cartLeftProducts');
         cartLeftProductsNonempty.setAttribute('id', 'cartLeftProductsNonempty');
-        const cartLeft = document.getElementById('cartLeft');
+        const cartLeft = document.getElementById('cartLeftProductsNonempty');
         if (cart['Glenmalter12']){
             const productDiv = document.createElement('div');
+            productDiv.classList.add('cartProduct');
+            productDiv.setAttribute('id', 'Glenmalter12');
+            const productText = document.createElement('div');
+            productText.classList.add('cartProductText');
             const productImg = document.createElement('img');
-            console.log(glenmalter12.image_url);
             productImg.src = glenmalter12.image_url;
             const name = document.createElement('h2');
             name.textContent = glenmalter12.name;
             const productDesc = document.createElement('p');
             productDesc.textContent = glenmalter12.description;
             const productPrice = document.createElement('h3');
-            productPrice.textContent = `£${glenmalter12.price}`;
+            productPrice.textContent = `£${(glenmalter12.price_pence / 100).toFixed(2)}`;
             productDiv.appendChild(productImg);
-            productDiv.appendChild(name);
-            productDiv.appendChild(productDesc);
-            productDiv.appendChild(productPrice);
+            productText.append(name, productDesc, productPrice);
+            productDiv.appendChild(productText);
             cartLeft.appendChild(productDiv);
+
+            const productQuantity = document.createElement('div');
+            productQuantity.classList.add('productQuantity');
+            const productQuantityAmount = document.createElement('p');
+            productQuantityAmount.textContent = `${cart['Glenmalter12']}`;
+            const productAdd = document.createElement('button');
+            productAdd.textContent = '+';
+            const productMinus = document.createElement('button');
+            productMinus.textContent = '-';
+            productAdd.addEventListener('click', () => {
+                cart['Glenmalter12'] += 1;
+                productQuantityAmount.textContent = `${cart['Glenmalter12']}`;
+                localStorage.setItem('cart', JSON.stringify(cart));
+            });
+            const productRemove = document.getElementById('Glenmalter12');
+            productMinus.addEventListener('click', () => {
+                if (cart['Glenmalter12'] > 0) {
+                    cart['Glenmalter12'] -= 1;
+                    productQuantityAmount.textContent = `${cart['Glenmalter12']}`;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    if (cart['Glenmalter12'] === 0) {
+                        delete cart['Glenmalter12'];
+                        productRemove.remove();
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                }
+                }
+            });
+
+            productQuantity.append(productMinus, productQuantityAmount, productAdd);
+            productRemove.append(productQuantity);
         }
-    }
-        } catch (error) {
+        if (cart['Glenmalter15']){
+            const productDiv = document.createElement('div');
+            productDiv.classList.add('cartProduct');
+            const productText = document.createElement('div');
+            productText.classList.add('cartProductText');
+            const productImg = document.createElement('img');
+            productImg.src = glenmalter15.image_url;
+            const name = document.createElement('h2');
+            name.textContent = glenmalter15.name;
+            const productDesc = document.createElement('p');
+            productDesc.textContent = glenmalter15.description;
+            const productPrice = document.createElement('h3');
+            productPrice.textContent = `£${(glenmalter15.price_pence / 100).toFixed(2)}`;
+            productDiv.appendChild(productImg);
+            productText.append(name, productDesc, productPrice);
+            productDiv.appendChild(productText);
+            cartLeft.appendChild(productDiv);        
+        }
+        if (cart['Glenmalter18']){
+            const productDiv = document.createElement('div');
+            productDiv.classList.add('cartProduct');
+            const productText = document.createElement('div');
+            productText.classList.add('cartProductText');
+            const productImg = document.createElement('img');
+            productImg.src = glenmalter18.image_url;
+            const name = document.createElement('h2');
+            name.textContent = glenmalter18.name;
+            const productDesc = document.createElement('p');
+            productDesc.textContent = glenmalter18.description;
+            const productPrice = document.createElement('h3');
+            productPrice.textContent = `£${glenmalter18.price_pence / 100}`;
+            productDiv.appendChild(productImg);
+            productText.append(name, productDesc, productPrice);
+            productDiv.appendChild(productText);
+            cartLeft.appendChild(productDiv);
+        }} } catch (error) {
             console.error(error);
         }
     }
