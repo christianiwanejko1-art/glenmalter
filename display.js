@@ -76,6 +76,7 @@ window.addEventListener('load', function () {
         if (cart['Glenmalter15']){
             const productDiv = document.createElement('div');
             productDiv.classList.add('cartProduct');
+            productDiv.setAttribute('id', 'Glenmalter15');
             const productText = document.createElement('div');
             productText.classList.add('cartProductText');
             const productImg = document.createElement('img');
@@ -89,11 +90,42 @@ window.addEventListener('load', function () {
             productDiv.appendChild(productImg);
             productText.append(name, productDesc, productPrice);
             productDiv.appendChild(productText);
-            cartLeft.appendChild(productDiv);        
+            cartLeft.appendChild(productDiv);   
+    
+            const productQuantity = document.createElement('div');
+            productQuantity.classList.add('productQuantity');
+            const productQuantityAmount = document.createElement('p');
+            productQuantityAmount.textContent = `${cart['Glenmalter15']}`;
+            const productAdd = document.createElement('button');
+            productAdd.textContent = '+';
+            const productMinus = document.createElement('button');
+            productMinus.textContent = '-';
+            productAdd.addEventListener('click', () => {
+                cart['Glenmalter15'] += 1;
+                productQuantityAmount.textContent = `${cart['Glenmalter15']}`;
+                localStorage.setItem('cart', JSON.stringify(cart));
+            });
+            const productRemove = document.getElementById('Glenmalter15');
+            productMinus.addEventListener('click', () => {
+                if (cart['Glenmalter15'] > 0) {
+                    cart['Glenmalter15'] -= 1;
+                    productQuantityAmount.textContent = `${cart['Glenmalter15']}`;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    if (cart['Glenmalter15'] === 0) {
+                        delete cart['Glenmalter15'];
+                        productRemove.remove();
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                }
+                }
+            });
+
+            productQuantity.append(productMinus, productQuantityAmount, productAdd);
+            productRemove.append(productQuantity);
         }
         if (cart['Glenmalter18']){
             const productDiv = document.createElement('div');
             productDiv.classList.add('cartProduct');
+            productDiv.setAttribute('id', 'Glenmalter18');
             const productText = document.createElement('div');
             productText.classList.add('cartProductText');
             const productImg = document.createElement('img');
@@ -108,6 +140,36 @@ window.addEventListener('load', function () {
             productText.append(name, productDesc, productPrice);
             productDiv.appendChild(productText);
             cartLeft.appendChild(productDiv);
+
+            const productQuantity = document.createElement('div');
+            productQuantity.classList.add('productQuantity');
+            const productQuantityAmount = document.createElement('p');
+            productQuantityAmount.textContent = `${cart['Glenmalter18']}`;
+            const productAdd = document.createElement('button');
+            productAdd.textContent = '+';
+            const productMinus = document.createElement('button');
+            productMinus.textContent = '-';
+            productAdd.addEventListener('click', () => {
+                cart['Glenmalter18'] += 1;
+                productQuantityAmount.textContent = `${cart['Glenmalter18']}`;
+                localStorage.setItem('cart', JSON.stringify(cart));
+            });
+            const productRemove = document.getElementById('Glenmalter18');
+            productMinus.addEventListener('click', () => {
+                if (cart['Glenmalter18'] > 0) {
+                    cart['Glenmalter18'] -= 1;
+                    productQuantityAmount.textContent = `${cart['Glenmalter18']}`;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    if (cart['Glenmalter15'] === 0) {
+                        delete cart['Glenmalter18'];
+                        productRemove.remove();
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                }
+                }
+            });
+
+            productQuantity.append(productMinus, productQuantityAmount, productAdd);
+            productRemove.append(productQuantity);
         }} } catch (error) {
             console.error(error);
         }
