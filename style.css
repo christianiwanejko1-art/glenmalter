@@ -5,7 +5,7 @@
   font-size: 16px;
   font-weight: 400;
   box-sizing: border-box;
-  /* overflow-x: hidden; */
+  overflow-x: hidden;
 }
 
 a {
@@ -704,13 +704,28 @@ section img {
   font-weight: bold;
 }
 
-
-
 @media (max-width: 1000px) {
     #viewContent section{
     grid-template-columns: 1fr;
   }
 
+
+  #summaryBtn, #summaryHr {
+    margin: 0;
+  }
+
+  #cart {
+    width: 100%;
+  }
+
+  #cartLeftProductsNonempty {
+    margin: 0;
+  }
+
+  .cartProduct {
+    padding: 32px;
+  }
+  
   #viewContent {
     padding: 0;
     margin: 0;
@@ -897,6 +912,26 @@ section img {
   #viewRight > * {
     padding: 16px;
     text-align: left;
+  }
+
+  .cartProduct {
+    display: flex;
+    flex-direction: column;
+    padding: auto;
+  }
+
+  .cartProductText, .productQuantity {
+    margin: 0;
+    padding: 16px 0;
+  }
+
+  .cartProductText h2, .cartProductText p{
+    padding: 16px 0;
+  }
+
+  .cartProduct img {
+    width: 100%;
+    height: auto;
   }
 
 }

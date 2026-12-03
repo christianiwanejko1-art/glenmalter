@@ -4,6 +4,27 @@ window.addEventListener('load', function () {
     let glenmalter15;
     let glenmalter18;
 
+    const newTotal = (order) => { // order to contain whisky and quantity
+        let total = 0;
+        let items = [];
+        if (order['Glenmalter12'] > 0) {
+            items.push(['Glenmalter12', order['Glenmalter12'],glenmalter12.price_pence]);
+        }
+        if (order['Glenmalter15'] > 0) {
+            items.push(['Glenmalter15', order['Glenmalter15'],glenmalter15.price_pence]);
+        }
+        if (order['Glenmalter18'] > 0) {
+            items.push(['Glenmalter18', order['Glenmalter18'],glenmalter18.price_pence]);
+        }
+        console.log(items);
+        for (let i=0; i < items.length; i++) {
+            total += items[i][2] * items[i][1];
+        }
+        const totalUpdated = document.getElementById('summaryTotal');
+        totalUpdated.textContent =  `£${(total / 100).toFixed(2)}`;
+        console.log(order);
+    }
+    
     async function loadProducts() {
         try {
             const response = await fetch(
@@ -15,6 +36,7 @@ window.addEventListener('load', function () {
             glenmalter15 = whiskey.find((product) => product.id === '2');
             glenmalter18 = whiskey.find((product) => product.id === '3');
             const cart = JSON.parse(localStorage.getItem('cart'));
+            newTotal(cart);
     if (cart) {
         // console.log(cart);
         const leftProducts = document.getElementById('cartLeftProducts');
@@ -55,6 +77,7 @@ window.addEventListener('load', function () {
                 cart['Glenmalter12'] += 1;
                 productQuantityAmount.textContent = `${cart['Glenmalter12']}`;
                 localStorage.setItem('cart', JSON.stringify(cart));
+                let total = newTotal(cart);
             });
             const productRemove = document.getElementById('Glenmalter12');
             productMinus.addEventListener('click', () => {
@@ -62,8 +85,9 @@ window.addEventListener('load', function () {
                     cart['Glenmalter12'] -= 1;
                     productQuantityAmount.textContent = `${cart['Glenmalter12']}`;
                     localStorage.setItem('cart', JSON.stringify(cart));
+                    let total = newTotal(cart);
                     if (cart['Glenmalter12'] === 0) {
-                        delete cart['Glenmalter12'];
+                        cart['Glenmalter12'] = 0;
                         productRemove.remove();
                         localStorage.setItem('cart', JSON.stringify(cart));
                 }
@@ -104,6 +128,7 @@ window.addEventListener('load', function () {
                 cart['Glenmalter15'] += 1;
                 productQuantityAmount.textContent = `${cart['Glenmalter15']}`;
                 localStorage.setItem('cart', JSON.stringify(cart));
+                let total = newTotal(cart);
             });
             const productRemove = document.getElementById('Glenmalter15');
             productMinus.addEventListener('click', () => {
@@ -111,8 +136,9 @@ window.addEventListener('load', function () {
                     cart['Glenmalter15'] -= 1;
                     productQuantityAmount.textContent = `${cart['Glenmalter15']}`;
                     localStorage.setItem('cart', JSON.stringify(cart));
+                    let total = newTotal(cart);
                     if (cart['Glenmalter15'] === 0) {
-                        delete cart['Glenmalter15'];
+                        cart['Glenmalter15'] = 0;
                         productRemove.remove();
                         localStorage.setItem('cart', JSON.stringify(cart));
                 }
@@ -153,6 +179,7 @@ window.addEventListener('load', function () {
                 cart['Glenmalter18'] += 1;
                 productQuantityAmount.textContent = `${cart['Glenmalter18']}`;
                 localStorage.setItem('cart', JSON.stringify(cart));
+                let total = newTotal(cart);
             });
             const productRemove = document.getElementById('Glenmalter18');
             productMinus.addEventListener('click', () => {
@@ -160,8 +187,9 @@ window.addEventListener('load', function () {
                     cart['Glenmalter18'] -= 1;
                     productQuantityAmount.textContent = `${cart['Glenmalter18']}`;
                     localStorage.setItem('cart', JSON.stringify(cart));
-                    if (cart['Glenmalter15'] === 0) {
-                        delete cart['Glenmalter18'];
+                    let total = newTotal(cart);
+                    if (cart['Glenmalter18'] === 0) {
+                        cart['Glenmalter18'] = 0;
                         productRemove.remove();
                         localStorage.setItem('cart', JSON.stringify(cart));
                 }
