@@ -9,7 +9,6 @@ window.addEventListener('load', function () {
     } else if (product === 'Glenmalter18') {
         productId = 'product3';
     };
-    console.log(productId);
     if (productId === 'product1') {
         const productImg = document.getElementById('viewContentImg').querySelector('img');
         productImg.src = 'assets/ShopBottle1.jpeg';
@@ -44,6 +43,5 @@ window.addEventListener('load', function () {
             cart[product] = 1;
         }
         localStorage.setItem("cart", JSON.stringify(cart));
-        console.log(cart);
     })
 })

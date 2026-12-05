@@ -16,13 +16,11 @@ window.addEventListener('load', function () {
         if (order['Glenmalter18'] > 0) {
             items.push(['Glenmalter18', order['Glenmalter18'],glenmalter18.price_pence]);
         }
-        console.log(items);
         for (let i=0; i < items.length; i++) {
             total += items[i][2] * items[i][1];
         }
         const totalUpdated = document.getElementById('summaryTotal');
         totalUpdated.textContent =  `£${(total / 100).toFixed(2)}`;
-        console.log(order);
     }
     
     async function loadProducts() {
@@ -38,7 +36,6 @@ window.addEventListener('load', function () {
             const cart = JSON.parse(localStorage.getItem('cart'));
             newTotal(cart);
     if (cart) {
-        // console.log(cart);
         const leftProducts = document.getElementById('cartLeftProducts');
         const h1 = leftProducts.querySelector('h1');
         h1.remove();
