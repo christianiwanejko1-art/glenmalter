@@ -10,15 +10,18 @@ window.addEventListener('load', function () {
 
         localStorage.setItem('cart', JSON.stringify(cart));
     }    
+    for (let i=0; i < products.length; i++) {
+        const whisky = document.getElementById(products[i]);
+        const btnAddMinus = whisky.querySelector('.btnAddMinus');
+        const p = btnAddMinus.querySelector('p');
+        p.textContent = cart[products[i]];
+    }
     const updateTotal = (whisky) => {
         const whiskyName = document.getElementById(whisky);
         const btnAddMinus = whiskyName.querySelector('.btnAddMinus');
         const p = btnAddMinus.querySelector('p');
         const whiskyTotal = cart[whisky];
         p.textContent = whiskyTotal;
-        if(!cart[whisky] > 0) {
-            p = 0;
-        }
     }
     for (let i=0; i < products.length; i++) {
         const product = document.getElementsByClassName(products[i]);
