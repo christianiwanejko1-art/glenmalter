@@ -4,6 +4,17 @@ window.addEventListener('load', function () {
     let glenmalter15;
     let glenmalter18;
 
+    const summaryEstsimate = document.getElementById('summaryEstimate');
+    const deliveryDate = new Date();
+    deliveryDate.setDate(deliveryDate.getDate() + 2);
+    const formattedDate = deliveryDate.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+    summaryEstsimate.textContent = `Estimated Delivery by ${formattedDate}`;
+
+
     const newTotal = (order) => { // order to contain whisky and quantity
         let total = 0;
         let items = [];
@@ -195,12 +206,14 @@ window.addEventListener('load', function () {
 
             productQuantity.append(productMinus, productQuantityAmount, productAdd);
             productRemove.append(productQuantity);
-        }} } catch (error) {
+            
+        }} 
+    
+    } catch (error) {
             console.error(error);
         }
     }
-
-    loadProducts();
+loadProducts();
 
 
 });
