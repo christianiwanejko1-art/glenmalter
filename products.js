@@ -16,6 +16,9 @@ window.addEventListener('load', function () {
         const p = btnAddMinus.querySelector('p');
         const whiskyTotal = cart[whisky];
         p.textContent = whiskyTotal;
+        if(!cart[whisky] > 0) {
+            p = 0;
+        }
     }
     for (let i=0; i < products.length; i++) {
         const product = document.getElementsByClassName(products[i]);
@@ -45,14 +48,6 @@ window.addEventListener('load', function () {
             updateTotal('Glenmalter18');
         })
     const btns = document.querySelectorAll('.product');
-    // for (let i=0; i < btns.length; i++) {
-    //     const btn = btns[i].querySelector('.cartBtn');
-    //     btn.addEventListener('click', () => {
-    //         btn.style.backgroundColor = '#ffffff';
-    //         btn.style.color = 'black';
-    //         btn.textContent = 'Added to cart';
-    //     })
-    // }
 
 
     for (let i=0; i < products.length; i++) {
