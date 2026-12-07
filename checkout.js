@@ -6,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         e.preventDefault();
 
-        console.log('Checkout form intercepted');
-
         const checkoutButton = document.querySelector('#checkout-button');
 
         // Retrieve cart from localStorage
@@ -40,10 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = data.url;
 
         } catch (error) {
-
-            console.error('Checkout error:', error);
-
-            alert(error.message);
 
             checkoutButton.disabled = false;
 

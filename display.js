@@ -18,7 +18,6 @@ window.addEventListener('load', function () {
     const newTotal = (order) => { // order to contain whisky and quantity
         let total = 0;
         let items = [];
-        console.log(order);
         if (order['1'] > 0) {
             items.push(['Glenmalter12', order['1'],glenmalter12.price_pence]);
         }

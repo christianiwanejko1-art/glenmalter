@@ -1,4 +1,13 @@
 window.addEventListener('load', function () {
+    function convert(whisky) {
+        if (whisky === 'Glenmalter12') {
+            return 1;            
+        } else if (whisky === 'Glenmalter15') {
+            return 2;
+        } else if (whisky === 'Glenmalter18') {
+            return 3;
+        }
+    }
     const params = new URLSearchParams(window.location.search);
     const product = params.get("id");
     let productId;
@@ -9,7 +18,7 @@ window.addEventListener('load', function () {
     } else if (product === 'Glenmalter18') {
         productId = '3';
     };
-    if (productId === 'product1') {
+    if (productId === '1') {
         const productImg = document.getElementById('viewContentImg').querySelector('img');
         productImg.src = 'assets/ShopBottle1.jpeg';
         const productDiv = document.getElementById('viewRightTop');
@@ -17,7 +26,7 @@ window.addEventListener('load', function () {
         productH1.innerHTML = 'Glenmalter 12 Year Old';
         const productPrice = document.getElementById('viewPrice');
         productPrice.innerHTML = '£34.99';
-    } else if (productId === 'product2') {
+    } else if (productId === '2') {
         const productImg = document.getElementById('viewContentImg').querySelector('img');
         productImg.src = 'assets/ShopBottle2.jpeg';
         const productDiv = document.getElementById('viewRightTop');
@@ -25,7 +34,7 @@ window.addEventListener('load', function () {
         productH1.innerHTML = 'Glenmalter 15 Year Old';
         const productPrice = document.getElementById('viewPrice');
         productPrice.innerHTML = '£54.99';
-    } else if (productId === 'product3') {
+    } else if (productId === '3') {
         const productImg = document.getElementById('viewContentImg').querySelector('img');
         productImg.src = 'assets/ShopBottle3.jpeg';
         const productDiv = document.getElementById('viewRightTop');
@@ -37,10 +46,10 @@ window.addEventListener('load', function () {
     const btn = document.querySelector('button');
     btn.addEventListener('click', () => {
         let cart = JSON.parse(localStorage.getItem("cart")) || {};
-        if (cart[product]) {
-            cart[product]++;
+        if (cart[convert(product)]) {
+            cart[convert(product)]++;
         } else {
-            cart[product] = 1;
+            cart[convert(product)] = 1;
         }
         localStorage.setItem("cart", JSON.stringify(cart));
     })

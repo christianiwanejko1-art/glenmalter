@@ -66,7 +66,7 @@ app.post('/create-checkout-session', async (req, res) => {
     mode: 'payment',
     ui_mode: 'hosted_page',
     success_url: `${YOUR_DOMAIN}/success.html`,
-    cancel_url: `${YOUR_DOMAIN}/success.html`,
+    cancel_url: `http://127.0.0.1:5500/checkout.html`,
 
     line_items: lineItems,
     billing_address_collection: 'auto',
