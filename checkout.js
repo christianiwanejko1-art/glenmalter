@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
 
             const response = await fetch(
-                'http://127.0.0.1:3000/create-checkout-session',
+                'https://glenmalter-stripe.onrender.com/create-checkout-session',
                 {
                     method: 'POST',
                     headers: {
