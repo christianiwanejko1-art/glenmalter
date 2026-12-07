@@ -11,6 +11,8 @@
         checkAgeVerification();
     </script>
     <script src="display.js"></script>
+    <script src="https://js.stripe.com/clover/stripe.js"></script>
+    <script src="checkout.js"></script>
 </head>
 <body>
     <nav>
@@ -50,7 +52,9 @@
                     <h2 id="summaryTotal">£0.00</h2>
                 </div>
                 <div id="summaryBtn">
-                    <button>Proceed to Checkout</button>
+                    <form id="checkout-form">
+                        <button type="submit" id="checkout-button">Proceed to Checkout</button>
+                    </form>
                 </div>
                 <div id="summaryHr">
                     <hr>

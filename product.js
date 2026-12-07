@@ -3,11 +3,11 @@ window.addEventListener('load', function () {
     const product = params.get("id");
     let productId;
     if (product === 'Glenmalter12') {
-        productId = 'product1';
+        productId = '1';
     } else if (product === 'Glenmalter15') {
-        productId = 'product2';
+        productId = '2';
     } else if (product === 'Glenmalter18') {
-        productId = 'product3';
+        productId = '3';
     };
     if (productId === 'product1') {
         const productImg = document.getElementById('viewContentImg').querySelector('img');
@@ -44,4 +44,5 @@ window.addEventListener('load', function () {
         }
         localStorage.setItem("cart", JSON.stringify(cart));
     })
+    
 })

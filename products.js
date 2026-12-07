@@ -1,17 +1,19 @@
 window.addEventListener('load', function () {
     let cart = JSON.parse(localStorage.getItem('cart'));
-    const products = ['Glenmalter12', 'Glenmalter15', 'Glenmalter18']
+    const products = ['1', '2', '3']
+    const productNames = ['Glenmalter12','Glenmalter15','Glenmalter18']
+
     if (!cart) {
         cart = {
-            Glenmalter12: 0,
-            Glenmalter15: 0,
-            Glenmalter18: 0
+            '1': 0,
+            '2': 0,
+            '3': 0
         };
 
         localStorage.setItem('cart', JSON.stringify(cart));
     }    
-    for (let i=0; i < products.length; i++) {
-        const whisky = document.getElementById(products[i]);
+    for (let i=0; i < productNames; i++) {
+        const whisky = document.getElementById(productNames[i]);
         const btnAddMinus = whisky.querySelector('.btnAddMinus');
         const p = btnAddMinus.querySelector('p');
         p.textContent = cart[products[i]];
@@ -20,41 +22,51 @@ window.addEventListener('load', function () {
         const whiskyName = document.getElementById(whisky);
         const btnAddMinus = whiskyName.querySelector('.btnAddMinus');
         const p = btnAddMinus.querySelector('p');
-        const whiskyTotal = cart[whisky];
+        let num;
+        if (whisky === 'Glenmalter12') {
+            num = '1';            
+        } else if (whisky === 'Glenmalter15') {
+            num = '2';
+        } else if (whisky === 'Glenmalter18') {
+            num = '3';
+        }
+        const whiskyTotal = cart[num];
+        console.log(cart);
         p.textContent = whiskyTotal;
     }
-    for (let i=0; i < products.length; i++) {
-        const product = document.getElementsByClassName(products[i]);
+    for (let i=0; i < productNames.length; i++) {
+        const product = document.getElementsByClassName(productNames[i]);
         product[0].addEventListener('click', () => {
             window.location.href = `view.html?id=${product[0].className}`;
         })
+        updateTotal(productNames[i]);
     }
     const product1 = document.getElementById('Glenmalter12');
     const btn1 = product1.querySelector('.cartBtn');
     btn1.addEventListener('click', () => {
-        cart['Glenmalter12']++
+        cart['1']++
         localStorage.setItem('cart', JSON.stringify(cart));
         updateTotal('Glenmalter12');
     })
     const product2 = document.getElementById('Glenmalter15');
     const btn2 = product2.querySelector('.cartBtn');
         btn2.addEventListener('click', () => {
-        cart['Glenmalter15']++
+        cart['2']++
         localStorage.setItem('cart', JSON.stringify(cart));
         updateTotal('Glenmalter15');
     })
     const product3 = document.getElementById('Glenmalter18');
     const btn3 = product3.querySelector('.cartBtn');
         btn3.addEventListener('click', () => {
-            cart['Glenmalter18']++
+            cart['3']++
             localStorage.setItem('cart', JSON.stringify(cart));
             updateTotal('Glenmalter18');
         })
     const btns = document.querySelectorAll('.product');
 
 
-    for (let i=0; i < products.length; i++) {
-        updateTotal(products[i]);
+    for (let i=0; i < productNames.length; i++) {
+        updateTotal(productNames[i]);
     }
 
     const btnAddMinus = document.querySelectorAll('.btnAddMinus');
