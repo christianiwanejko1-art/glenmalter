@@ -6,3 +6,6 @@ node_modules/
 out/
 routes/
 config/
+server.js
+server2.js
+hidden/

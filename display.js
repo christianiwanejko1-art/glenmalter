@@ -36,9 +36,14 @@ window.addEventListener('load', function () {
     
     async function loadProducts() {
         try {
+            const zero = Date.now()
+            console.log(zero)
             const response = await fetch(
                 "https://glenmalter-server.onrender.com/api/products"
             );
+            const after_zero = Date.now()
+            const delta = after_zero - zero
+            console.log(delta)
 
             whiskey = await response.json();
             glenmalter12 = whiskey.find((product) => product.id === '1');

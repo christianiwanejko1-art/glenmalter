@@ -1,0 +1,6 @@
+1. Basic React App setup 
+2. Learning the basic structure (use AI to question each aspect and part of the frontend ask why it is that way)
+3. Styled components and design contract (again ask AI for guidance and styled components for React)
+4. Develop first src -> components small atomic components, label, button, input, product title and so forth even one for description, headings (h1 to h6 conditionally render the headers based on the heading prop ask AI for guidance) and content (text)
+5. Develop a modular app structure, use src -> modules so each module would be header, footer, cart row, cart summary this is the maj or component
+6. Do the app state using Zustand for React 
